@@ -17,7 +17,7 @@ cargo build --locked --release
 mv ./target/release/sanitarr /app
 EOF
 
-FROM debian:bookworm-slim AS runtime
+FROM debian:trixie-slim AS runtime
 RUN apt-get update && \
     apt-get install -y libssl3 && \
     rm -rf /var/cache/apt/archives /var/lib/apt/lists/*
